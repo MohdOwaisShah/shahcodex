@@ -506,6 +506,14 @@ details .ans{padding-bottom:20px}
 .sec-label .side,.hs-hint,.work-card .domain{display:none!important}
 .sec-label,.cat-row,.launch-note,.p-top,.aud-row .ma,.idx,.tag,.fl{display:none!important}
 .intro,.fp,.tp,.foot-grid,.f-lab{display:none!important}
+
+.cur-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.cur-lab{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.cur-toggle{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:transparent}
+.cur-toggle button{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:10px 20px;cursor:pointer;min-height:44px}
+.cur-toggle button.on{background:var(--ink);color:var(--green)}
+.cur-note{font-size:13px;opacity:.65}
+@media(max-width:560px){.cur-row{gap:10px}.cur-toggle button{padding:10px 18px}}
 </style>
 </head>
 <body id="top">
@@ -722,14 +730,16 @@ details .ans{padding-bottom:20px}
       <p class="intro">50% advance · 10–14 days · Domain in your name</p>
     </div>
 
-    <div class="launch-banner reveal"><span class="lb-tag">Launch</span><span>First 5 <b>₹16,999</b> · First 3 stores <b>₹29,999</b></span></div>
+    <div class="cur-row reveal"><span class="cur-lab">Currency</span><span class="cur-toggle" role="group" aria-label="Currency"><button type="button" class="on" data-cur="inr" aria-pressed="true">₹ INR</button><button type="button" data-cur="usd" aria-pressed="false">$ USD</button></span><span class="cur-note" data-cur-note>India pricing</span></div>
+
+    <div class="launch-banner reveal"><span class="lb-tag">Launch</span><span data-inr="First 5 <b>₹16,999</b> · First 3 stores <b>₹29,999</b>" data-usd="First 5 <b>$299</b> · First 3 stores <b>$499</b>">First 5 <b>₹16,999</b> · First 3 stores <b>₹29,999</b></span></div>
 
     <div class="hslider" data-slider><div class="hs-bar"><span class="hs-hint">Swipe / drag →</span><span class="hs-nav"><span class="hs-dots" aria-hidden="true"></span><button class="hs-btn hs-prev" type="button" aria-label="Previous">←</button><button class="hs-btn hs-next" type="button" aria-label="Next">→</button></span></div><div class="plans hs-track">
       <article class="plan reveal" id="plan-business">
         <div class="p-top"><span class="p-no">/ 01</span></div>
         <div class="who">Clinics · Coaching</div>
         <h3>Business Website</h3>
-        <div class="price-row"><span class="price">₹16,999</span><span class="was">₹19,999</span></div>
+        <div class="price-row"><span class="price" data-inr="₹16,999" data-usd="$299">₹16,999</span><span class="was" data-inr="₹19,999" data-usd="$399">₹19,999</span></div>
         <div class="launch-note">One-time</div>
         <div class="dash-pill dash-no"><span class="di">i</span><span>No dashboard</span></div>
         <details class="svc"><summary><span>What's included</span><span class="svc-lab">Services</span><span class="plus" aria-hidden="true">+</span></summary><ul>
@@ -749,7 +759,7 @@ details .ans{padding-bottom:20px}
         <div class="p-top"><span class="p-no">/ 02</span><span class="badge">★ Best for selling</span></div>
         <div class="who">Online sellers</div>
         <h3>Shopify Store</h3>
-        <div class="price-row"><span class="price">₹29,999</span><span class="was">₹34,999</span></div>
+        <div class="price-row"><span class="price" data-inr="₹29,999" data-usd="$499">₹29,999</span><span class="was" data-inr="₹34,999" data-usd="$699">₹34,999</span></div>
         <div class="launch-note">One-time setup</div>
         <div class="dash-pill dash-yes"><span class="di">✓</span><span>Dashboard + training</span></div>
         <details class="svc"><summary><span>What's included</span><span class="svc-lab">Services</span><span class="plus" aria-hidden="true">+</span></summary><ul>
@@ -769,7 +779,7 @@ details .ans{padding-bottom:20px}
         <div class="p-top"><span class="p-no">/ 03</span></div>
         <div class="who">Custom</div>
         <h3>Web App / Dashboard</h3>
-        <div class="price-row"><span class="price">₹49,999<small> onwards</small></span></div>
+        <div class="price-row"><span class="price" data-inr="₹49,999<small> onwards</small>" data-usd="$999<small> onwards</small>">₹49,999<small> onwards</small></span></div>
         <div class="launch-note">Written scope first</div>
         <div class="dash-pill dash-yes"><span class="di">✓</span><span>Custom dashboard</span></div>
         <details class="svc"><summary><span>What's included</span><span class="svc-lab">Services</span><span class="plus" aria-hidden="true">+</span></summary><ul>
@@ -792,7 +802,7 @@ details .ans{padding-bottom:20px}
         <h3>Monthly Care</h3>
         <p>Updates + backup <b>2 changes/month</b>.</p>
         <div class="a-row">
-          <div class="a-price">₹2,999<small>/month · cancel anytime</small></div>
+          <div class="a-price" data-inr="₹2,999<small>/month · cancel anytime</small>" data-usd="$49<small>/month · cancel anytime</small>">₹2,999<small>/month · cancel anytime</small></div>
           <a class="btn btn-black" href="https://wa.me/917977417676?text=Hi%20Shah%20Codex%2C%20I%20am%20interested%20in%20the%20Monthly%20Care%20plan%20%28%E2%82%B92%2C999%2Fmonth%29.%20Please%20share%20details." target="_blank" rel="noopener">Add</a>
         </div>
       </article>
@@ -801,7 +811,7 @@ details .ans{padding-bottom:20px}
         <h3>Custom Feature</h3>
         <p>Checkout, COD, speed fixes.</p>
         <div class="a-row">
-          <div class="a-price">₹4,999<small>onwards</small></div>
+          <div class="a-price" data-inr="₹4,999<small>onwards</small>" data-usd="$99<small>onwards</small>">₹4,999<small>onwards</small></div>
           <a class="btn btn-line" href="https://wa.me/917977417676?text=Hi%20Shah%20Codex%2C%20I%20need%20a%20custom%20feature%20for%20my%20Shopify%20store%20%28%E2%82%B94%2C999%20onwards%29.%20Please%20share%20details.%20The%20feature%20is%3A%20" target="_blank" rel="noopener">Ask</a>
         </div>
       </article>
@@ -1145,6 +1155,26 @@ details .ans{padding-bottom:20px}
       },4500);
     }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.cur-toggle button');
+  var note=document.querySelector('[data-cur-note]');
+  var waMap=[['%E2%82%B916%2C999','$299'],['%E2%82%B929%2C999','$499'],['%E2%82%B949%2C999','$999'],['%E2%82%B92%2C999%2Fmonth','$49%2Fmonth'],['%E2%82%B94%2C999','$99']];
+  var links=document.querySelectorAll('#plans a[href*="wa.me"]');
+  links.forEach(function(a){a.dataset.inrHref=a.href;var u=a.href;waMap.forEach(function(m){u=u.split(m[0]).join(m[1]);});a.dataset.usdHref=u;});
+  function setCur(cur){
+    btns.forEach(function(b){var on=b.dataset.cur===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+    document.querySelectorAll('#plans [data-inr]').forEach(function(el){el.innerHTML=el.dataset[cur];});
+    links.forEach(function(a){a.href=cur==='usd'?a.dataset.usdHref:a.dataset.inrHref;});
+    if(note)note.textContent=cur==='usd'?'International pricing':'India pricing';
+    try{localStorage.setItem('sc-cur',cur);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setCur(b.dataset.cur);});});
+  var saved='inr';try{saved=localStorage.getItem('sc-cur')||'inr';}catch(e){}
+  if(saved==='usd')setCur('usd');
 })();
 </script>
 </body>
